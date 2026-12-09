@@ -15,7 +15,7 @@ OCE inverts the document-AI interaction model. Every workflow begins with a cano
 | Layer | Role |
 |-------|------|
 | **Operational Memory** | Ingests and accumulates plant knowledge (PDFs, work orders, SOPs) into PostgreSQL + pgvector |
-| **Operational Context Engine** | Deterministically assembles shared context, then streams AI reasoning via LangGraph |
+| **Operational Context Engine** | Deterministically assembles shared context, then streams AI reasoning through a linear Python pipeline: LLM reasoning nodes, two-stage citation validation and a deterministic report step |
 
 The entire stack runs locally with one command: Postgres, FastAPI backend, and Vite/React frontend via Docker Compose.
 
@@ -154,7 +154,7 @@ First build without USB: allow **15–25 min** for `make up` alone.
 | Component | Technology |
 |-----------|------------|
 | Backend | FastAPI, SQLAlchemy 2.0, Alembic |
-| Reasoning | LangGraph, OpenRouter (configurable per node) |
+| Reasoning | Linear Python reasoning pipeline (Pydantic state), OpenRouter (configurable per node) |
 | Database | PostgreSQL 16 + pgvector |
 | Embeddings | BGE (local, containerized) |
 | Frontend | Vite, React, TypeScript, Tailwind, shadcn/ui |
@@ -166,7 +166,7 @@ First build without USB: allow **15–25 min** for `make up` alone.
 ## Project Structure
 
 ```
-backend/       FastAPI + LangGraph reasoning + ingestion pipeline
+backend/       FastAPI + reasoning pipeline + ingestion pipeline
 frontend/      Vite/React dossier UI
 dataset/       Meridian plant design (YAML) + rendered artifacts
 scripts/       seed.py, simulate_event.py, demo_gate.sh
